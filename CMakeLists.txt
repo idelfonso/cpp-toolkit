@@ -11,3 +11,6 @@ target_include_directories(cpptoolkit PUBLIC include)
 
 add_executable(app src/main.cpp)
 target_link_libraries(app PRIVATE cpptoolkit)
+
+enable_testing()
+add_subdirectory(tests)

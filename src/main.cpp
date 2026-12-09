@@ -1,7 +1,16 @@
 #include <iostream>
 
-int main(int argc, char const *argv[])
+#include "cpptoolkit/string_utils.hpp"
+
+int main()
 {
-    std::cout << "cpp-toolkit\n";
+    const auto fields = cpptoolkit::split("  cpp , toolkit ,  demo ", ',');
+
+    std::vector<std::string> cleaned;
+    for (const auto& field : fields) {
+        cleaned.emplace_back(cpptoolkit::trim(field));
+    }
+
+    std::cout << cpptoolkit::join(cleaned, " | ") << '\n';
     return 0;
 }

@@ -47,9 +47,9 @@ TEST(TrimTest, HandlesTabsAndNewlines) {
 }
 
 TEST(TrimTest, ResultViewsIntoTheInput) {
-    const std::string s = "  hi  ";
-    const std::string_view result = trim(s);
-    EXPECT_EQ(result.data(), s.data() + 2);
+    const std::string input = "  hi  ";
+    const std::string_view result = trim(input);
+    EXPECT_EQ(result.data(), input.data() + 2);
     EXPECT_EQ(result.size(), 2U);
 }
 
@@ -68,8 +68,7 @@ TEST_P(TrimParamTest, TrimsAsExpected) {
 }
 
 INSTANTIATE_TEST_SUITE_P(Cases, TrimParamTest,
-                         ::testing::Values(TrimCase{"Empty", "", ""},
-                                           TrimCase{"Space", " ", ""},
+                         ::testing::Values(TrimCase{"Empty", "", ""}, TrimCase{"Space", " ", ""},
                                            TrimCase{"Single", "a", "a"},
                                            TrimCase{"Padded", " a ", "a"},
                                            TrimCase{"MixedInner", "\t a b \n", "a b"}),
@@ -82,8 +81,8 @@ INSTANTIATE_TEST_SUITE_P(Cases, TrimParamTest,
 // Fixture: shared helper for building the expected result.
 class SplitTest : public ::testing::Test {
 protected:
-    static Strings expected(std::initializer_list<const char*> items) {
-        return Strings(items.begin(), items.end());
+    static Strings expected(Strings items) {
+        return items;
     }
 };
 

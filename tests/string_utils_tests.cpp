@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <ostream>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -59,6 +60,11 @@ struct TrimCase {
     std::string input;
     std::string expected;
 };
+
+// Lets GoogleTest print a TrimCase as its name instead of a raw byte dump.
+void PrintTo(const TrimCase& trim_case, std::ostream* out) {
+    *out << trim_case.name;
+}
 
 class TrimParamTest : public ::testing::TestWithParam<TrimCase> {};
 

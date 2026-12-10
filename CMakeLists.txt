@@ -15,12 +15,26 @@ else()
         -Wall -Wextra -Wpedantic -Wconversion)
 endif()
 
+# Optional clang-tidy run, applied only to our own targets (never to GoogleTest).
+option(CPPTOOLKIT_CLANG_TIDY "Run clang-tidy on the project's own targets" OFF)
+if(CPPTOOLKIT_CLANG_TIDY)
+    find_program(CLANG_TIDY_EXE NAMES clang-tidy REQUIRED)
+endif()
+
+function(cpptoolkit_enable_clang_tidy target)
+    if(CPPTOOLKIT_CLANG_TIDY)
+        set_target_properties(${target} PROPERTIES CXX_CLANG_TIDY "${CLANG_TIDY_EXE}")
+    endif()
+endfunction()
+
 add_library(cpptoolkit STATIC src/string_utils.cpp)
 target_include_directories(cpptoolkit PUBLIC include)
 target_link_libraries(cpptoolkit PRIVATE project_warnings)
+cpptoolkit_enable_clang_tidy(cpptoolkit)
 
 add_executable(app src/main.cpp)
 target_link_libraries(app PRIVATE cpptoolkit project_warnings)
+cpptoolkit_enable_clang_tidy(app)
 
 enable_testing()
 add_subdirectory(tests)

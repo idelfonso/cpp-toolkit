@@ -14,7 +14,7 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(string_utils_test string_utils_tests.cpp)
-target_link_libraries(string_utils_test PRIVATE cpptoolkit GTest::gtest_main)
+target_link_libraries(string_utils_test PRIVATE cpptoolkit project_warnings GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(string_utils_test)

@@ -67,12 +67,15 @@ TEST_P(TrimParamTest, TrimsAsExpected) {
     EXPECT_EQ(trim(param.input), param.expected);
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    Cases, TrimParamTest,
-    ::testing::Values(TrimCase{"Empty", "", ""}, TrimCase{"Space", " ", ""},
-                      TrimCase{"Single", "a", "a"}, TrimCase{"Padded", " a ", "a"},
-                      TrimCase{"MixedInner", "\t a b \n", "a b"}),
-    [](const ::testing::TestParamInfo<TrimCase>& info) { return info.param.name; });
+INSTANTIATE_TEST_SUITE_P(Cases, TrimParamTest,
+                         ::testing::Values(TrimCase{"Empty", "", ""},
+                                           TrimCase{"Space", " ", ""},
+                                           TrimCase{"Single", "a", "a"},
+                                           TrimCase{"Padded", " a ", "a"},
+                                           TrimCase{"MixedInner", "\t a b \n", "a b"}),
+                         [](const ::testing::TestParamInfo<TrimCase>& info) {
+                             return info.param.name;
+                         });
 
 // --------------------------------------------------------------- split
 

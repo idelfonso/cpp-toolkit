@@ -16,7 +16,6 @@ namespace cpptoolkit {
 
 // Joins `parts` with `separator` between each pair of elements.
 // An empty `parts` yields an empty string.
-[[nodiscard]] std::string join(const std::vector<std::string>& parts,
-                               std::string_view separator);
+[[nodiscard]] std::string join(const std::vector<std::string>& parts, std::string_view separator);
 
 }  // namespace cpptoolkit

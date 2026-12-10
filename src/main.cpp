@@ -2,8 +2,7 @@
 
 #include "cpptoolkit/string_utils.hpp"
 
-int main()
-{
+int main() {
     const auto fields = cpptoolkit::split("  cpp , toolkit ,  demo ", ',');
 
     std::vector<std::string> cleaned;

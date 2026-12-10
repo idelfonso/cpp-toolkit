@@ -1,15 +1,64 @@
 # cpp-toolkit
 
-A C++20 project used to practice a professional toolchain: CMake, testing, sanitizers and CI.
+[![CI](https://github.com/idelfonso/cpp-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/idelfonso/cpp-toolkit/actions/workflows/ci.yml)
 
-## Build
+A small C++20 library of string utilities (`trim`, `split`, `join`), built as a practice project for a professional toolchain: CMake presets, GoogleTest and CTest, compiler warnings, clang-format, clang-tidy, sanitizers and CI.
+
+## Requirements
+
+- CMake 3.24 or newer and [Ninja](https://ninja-build.org/)
+- A C++20 compiler. CI builds with GCC 15 and Clang 21.
+- Git and network access at configure time, because GoogleTest is fetched with `FetchContent`.
+- Optional: `clang-format` and `clang-tidy` for formatting and static analysis.
+- Optional: a Linux environment (or WSL on Windows) for the sanitizer preset.
+
+## Build and test
 
 ```
-cmake -S . -B build -G Ninja
-cmake --build build
+cmake --preset debug
+cmake --build --preset debug
+ctest --test-dir build/debug --output-on-failure
 ```
 
-Requires CMake 3.24 or newer, Ninja and a C++20 compiler.
+Run the demo app with `./build/debug/app` (`app.exe` on Windows). To run part of the test suite, filter by name with `-R`, for example `ctest --test-dir build/debug -R TrimTest`; add `-N` to list the tests without running them.
+
+## Presets
+
+| Preset | What it does | Where |
+|---|---|---|
+| `debug` | Debug build with Ninja, in `build/debug` | any OS |
+| `release` | Release build with Ninja, in `build/release` | any OS |
+| `asan` | Debug build with AddressSanitizer and UndefinedBehaviorSanitizer, in `build/asan` | Linux only (hidden on Windows; use WSL) |
+
+The presets do not choose a compiler. To pick one, pass it on the command line, for example `cmake --preset debug -DCMAKE_CXX_COMPILER=clang++`. The `asan` preset also has build and test presets: `cmake --build --preset asan` and `ctest --preset asan`.
+
+## Code quality
+
+- **Warnings:** the `project_warnings` target (`-Wall -Wextra -Wpedantic -Wconversion`) is linked to the project's own targets, not to GoogleTest.
+- **Formatting:** `clang-format -i src/*.cpp include/cpptoolkit/*.hpp tests/*.cpp` (style in `.clang-format`).
+- **Static analysis:** configure with `-DCPPTOOLKIT_CLANG_TIDY=ON` and build with `clang++` to run clang-tidy (checks in `.clang-tidy`) on the project's own targets.
+
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) builds and tests every push and pull request to `main` on `ubuntu-26.04`, with a matrix of GCC 15 and Clang 21, each with the `debug` and `asan` presets (four jobs).
+
+## Project layout
+
+```
+cpp-toolkit/
+├── .github/workflows/ci.yml
+├── CMakeLists.txt
+├── CMakePresets.json
+├── .clang-format
+├── .clang-tidy
+├── include/cpptoolkit/string_utils.hpp
+├── src/
+│   ├── main.cpp
+│   └── string_utils.cpp
+└── tests/
+    ├── CMakeLists.txt
+    └── string_utils_tests.cpp
+```
 
 ## Notes
 

@@ -97,3 +97,4 @@ cpp-toolkit/
 - **Same toolchain as local:** the runner image is pinned to `ubuntu-26.04` and each job installs the exact compiler (`g++-15`, `clang++-21` plus `libclang-rt-21-dev` for the sanitizer runtimes), passing it with `-DCMAKE_CXX_COMPILER` because the presets do not choose one. Each job then runs the same three commands as a local build: configure with the preset, `cmake --build --preset`, and `ctest --output-on-failure`.
 - **ASan on CI:** the sanitizer jobs lower `vm.mmap_rnd_bits` to 28 first, because ASan can crash at startup on runners with a high ASLR entropy setting. The workflow also uses `permissions: contents: read`, so the token it gets is read-only.
 - **Result:** all four jobs are green on `main`, and the badge at the top of this README shows the status of the latest run.
+- **Coursera:** completed module 1 of Microsoft *Advanced C++ Programming and Modern Practices*.

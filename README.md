@@ -90,3 +90,10 @@ cpp-toolkit/
 - **Where it runs:** MinGW on Windows ships no sanitizer runtimes, so the `asan` preset is Linux-only (hidden on Windows) and I run it from WSL: `cmake --preset asan && cmake --build --preset asan && ctest --preset asan`.
 - **ASan report (off-by-one in `join`):** starts with `ERROR: AddressSanitizer: heap-buffer-overflow`, then `READ of size 8`, a stack whose first frame in our code is `cpptoolkit::join ... string_utils.cpp:46`, and `located 8 bytes after 96-byte region` plus the allocation stack. Reading through `std::vector::operator[]` does not reach ASan: libstdc++ assertions abort first with `Assertion '__n < this->size()' failed`, so the demo read through `parts.data()[i]`.
 - **UBSan report (signed overflow in `trim`):** a single line, `<file>:<line>:<column>: runtime error: signed integer overflow: 2147483647 + 5 cannot be represented in type 'int'`; set `UBSAN_OPTIONS=print_stacktrace=1` to get a stack trace.
+
+### Day 5: CI, README and weekly review
+
+- **Matrix:** `.github/workflows/ci.yml` runs `compiler: [gcc, clang]` × `preset: [debug, asan]`, which is four jobs. `fail-fast: false` lets every job finish, so one failing combination does not hide the result of the others. The workflow runs on pushes and pull requests to `main`, and can be started by hand (`workflow_dispatch`).
+- **Same toolchain as local:** the runner image is pinned to `ubuntu-26.04` and each job installs the exact compiler (`g++-15`, `clang++-21` plus `libclang-rt-21-dev` for the sanitizer runtimes), passing it with `-DCMAKE_CXX_COMPILER` because the presets do not choose one. Each job then runs the same three commands as a local build: configure with the preset, `cmake --build --preset`, and `ctest --output-on-failure`.
+- **ASan on CI:** the sanitizer jobs lower `vm.mmap_rnd_bits` to 28 first, because ASan can crash at startup on runners with a high ASLR entropy setting. The workflow also uses `permissions: contents: read`, so the token it gets is read-only.
+- **Result:** all four jobs are green on `main`, and the badge at the top of this README shows the status of the latest run.
